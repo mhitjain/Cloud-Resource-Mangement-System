@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mt-5">
+            <h2>Welcome, Admin <span th:text="${username}"></span></h2>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-secondary">Logout</button>
+            </form>
+        </div>
+
+        <!-- Success and Error Messages -->
+        <div class="mt-3">
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        </div>
+
+        <!-- Admin Console Content -->
+        <div class="card mt-4">
+            <div class="card-header">
+                Admin Dashboard
+            </div>
+            <div class="card-body">
+                <h4>Add Regional Manager</h4>
+                <form th:action="@{/admin/add-regional-manager}" method="post">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Regional Manager</button>
+                </form>
+
+                <h4 class="mt-4">Add Resource Manager</h4>
+                <form th:action="@{/admin/add-resource-manager}" method="post">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Resource Manager</button>
+                </form>
+
+                <h4 class="mt-4">Add Region</h4>
+                <form th:action="@{/admin/add-region}" method="post">
+                    <div class="form-group">
+                        <label for="regionName">Region Name</label>
+                        <input type="text" id="regionName" name="regionName" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Region</button>
+                </form>
+
+                <h4 class="mt-4">Add State</h4>
+                <form th:action="@{/admin/add-state}" method="post">
+                    <div class="form-group">
+                        <label for="regionId">Region</label>
+                        <select id="regionId" name="regionId" class="form-control" required>
+                            <option th:each="region : ${regions}" th:value="${region.regionId}" th:text="${region.regionName}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stateName">State Name</label>
+                        <input type="text" id="stateName" name="stateName" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add State</button>
+                </form>
+
+                <h4 class="mt-4">Delete User</h4>
+                <form th:action="@{/admin/delete-user}" method="post">
+                    <div class="form-group">
+                        <label for="deleteUsername">Username</label>
+                        <input type="text" id="deleteUsername" name="username" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Delete User</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

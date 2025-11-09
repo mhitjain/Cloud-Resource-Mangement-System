@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mt-5">Welcome</h2>
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Select Role to Login
+                    </div>
+                    <div class="card-body text-center">
+                        <a th:href="@{/login/admin}" class="btn btn-primary mb-2">Login as Admin</a>
+                        <a th:href="@{/login/resource-manager}" class="btn btn-primary mb-2">Login as Resource Manager</a>
+                        <a th:href="@{/login/regional-manager}" class="btn btn-primary mb-2">Login as Regional Manager</a>
+                        <a th:href="@{/login/user}" class="btn btn-primary mb-2">Login as User</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

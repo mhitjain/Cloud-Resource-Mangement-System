@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Resource</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mt-5">Select Resource</h2>
+        <div class="row mt-4">
+            <div class="col-md-4" th:each="resource : ${resources}">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${resource.name}"></h5>
+                        <p class="card-text"><strong>Type:</strong> <span th:text="${resource.name}"></span></p>
+                        <p class="card-text"><strong>Status:</strong> <span th:text="${resource.status}"></span></p>
+                        <a th:href="@{/pricing-details?resourceId={id}(id=${resource.resourceId})}" class="btn btn-primary">Select Pricing Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
